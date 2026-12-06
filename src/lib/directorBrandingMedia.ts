@@ -4,7 +4,7 @@ export interface BrandFilm {
   description: string;
   runtime: string;
   poster: string;
-  webmSrc: string;
+  webmSrc?: string;
   videoSrc: string;
   captionSrc: string;
   featureLabel: string;
@@ -36,4 +36,16 @@ export const brandFilms: Record<'leadership' | 'workforce', BrandFilm> = {
     featureLabel: 'Trades featured',
     featureValue: 'Welding · painting',
   },
+};
+
+export const leadershipTeamFilm: BrandFilm = {
+  eyebrow: 'The SAMAN people and role hierarchy',
+  title: 'From company leadership to trade partners',
+  description: 'A Hinglish narrated hierarchy film introducing 19 verified profiles: two directors, the Business Development Consultant, seven company team members and nine painting or welding contractors. Each profile is highlighted within its group layout as its role is narrated.',
+  runtime: '3 min 19 sec',
+  poster: '/images/director-branding/leadership-team-19-manzar-poster.jpg',
+  videoSrc: '/videos/director-branding/leadership-team-19-manzar.mp4',
+  captionSrc: '/videos/director-branding/leadership-team-19-manzar-hi.vtt',
+  featureLabel: 'Profiles shown',
+  featureValue: '10 company roles · 9 contractors',
 };

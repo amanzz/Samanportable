@@ -5,10 +5,9 @@ import { Breadcrumb, Section } from '@/components/ds';
 import { dsCssVariables } from '@/components/ds/tokens';
 import { dsFontVariables } from '@/components/ds/fonts';
 import { BrandFilm } from '@/components/about-us/BrandFilm';
-import { ManagementReferenceFilm } from '@/components/about-us/ManagementReferenceFilm';
 import { LeadershipProfileCard } from '@/components/about-us/LeadershipProfileCard';
 import { pageSEO, siteConfig } from '@/config/seo';
-import { brandFilms } from '@/lib/directorBrandingMedia';
+import { brandFilms, leadershipTeamFilm } from '@/lib/directorBrandingMedia';
 import { businessDevelopmentConsultant, directorProfilePath, directors, teamMembers, workforcePath } from '@/lib/directorBrandingData';
 import { leadershipProfileDescriptions } from '@/lib/directorBrandingProfiles';
 import { getLeadershipPageSchema } from '@/lib/directorBrandingSchema';
@@ -82,8 +81,8 @@ export default function LeadershipPage() {
           <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 xl:grid-cols-3">{teamMembers.map((person) => <LeadershipProfileCard key={person.slug} person={person} description={leadershipProfileDescriptions[person.slug]} />)}</div>
         </Section>
 
-        <Section eyebrow="Management in practice" heading="A management message from SAMAN" sub="The short company video you shared is embedded here as the Leadership page’s management story. It complements the current director and team portraits." background="mist">
-          <ManagementReferenceFilm />
+        <Section eyebrow="04 / Roles and delivery" heading="A clear hierarchy from leadership to project work" sub="The motion-led profile film maps the directors, business development role, company team and contractor trades. Each person is highlighted as their designation and role are narrated." background="mist">
+          <BrandFilm film={leadershipTeamFilm} placement="section" />
         </Section>
 
         <Section eyebrow="Company direction" heading="The direction we work toward" sub="SAMAN POS India’s published mission and vision describe the company’s priorities." background="forest">

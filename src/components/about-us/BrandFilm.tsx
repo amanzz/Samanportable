@@ -10,9 +10,9 @@ export function BrandFilm({ film, placement = 'section' }: { film: BrandFilmData
         preload="metadata"
         playsInline
         poster={film.poster}
-        aria-label={film.title + '. Portrait film introducing company roles.'}
+        aria-label={film.title + '. ' + film.description}
       >
-        <source src={film.webmSrc} type="video/webm" />
+        {film.webmSrc && <source src={film.webmSrc} type="video/webm" />}
         <source src={film.videoSrc} type="video/mp4" />
         <track kind="captions" srcLang="hi" label="Hinglish captions" src={film.captionSrc} />
         Your browser does not support HTML video.
