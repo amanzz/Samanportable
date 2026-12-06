@@ -72,12 +72,30 @@ const EnquiryDialog = dynamic(() => import('@/components/EnquiryDialog'), { ssr:
 
 const NAV_ITEMS = [
   { name: 'Home', href: '/' },
-  { name: 'About Us', href: '/about-us' },
+  { name: 'About Us', href: '/about-us', menu: 'about' as const },
   { name: 'Products', href: '/product', menu: 'products' as const },
   { name: 'Rental Services', href: '/rental-services', menu: 'rental' as const },
   { name: 'Gallery', href: '/gallery' },
   { name: 'Blog', href: '/blog' },
   { name: 'Contact', href: '/contact' },
+];
+
+const ABOUT_MENU_LINKS = [
+  {
+    name: 'Leadership & Team',
+    href: '/about-us/leadership',
+    description: 'Meet SAMAN POS India’s directors and company team.',
+  },
+  {
+    name: 'Md Monazir Alam',
+    href: '/about-us/md-monazir-alam',
+    description: 'Read about the First Director of SAMAN POS India Pvt. Ltd.',
+  },
+  {
+    name: 'Workforce & Contractors',
+    href: '/about-us/workforce',
+    description: 'Explore the trades and contractor teams supporting projects.',
+  },
 ];
 
 // Products mega-menu — 4 grouped columns (draft §2.3). All hrefs are /product/* hubs,
@@ -153,10 +171,11 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [showEnquiry, setShowEnquiry] = useState(false);
-  const [activeMenu, setActiveMenu] = useState<'products' | 'rental' | null>(null);
+  const [activeMenu, setActiveMenu] = useState<'about' | 'products' | 'rental' | null>(null);
   const [gstOpen, setGstOpen] = useState(false);
   const [condensed, setCondensed] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<string | null>('Cabins & Offices');
+  const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const paidLabourColonyDialogOpened = useRef(false);
 
@@ -217,7 +236,7 @@ const Header = () => {
     return () => router.events.off('routeChangeStart', close);
   }, [router.events]);
 
-  const openMenu = useCallback((menu: 'products' | 'rental') => {
+  const openMenu = useCallback((menu: 'about' | 'products' | 'rental') => {
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
     hoverTimer.current = setTimeout(() => setActiveMenu(menu), 120);
   }, []);
@@ -340,6 +359,9 @@ const Header = () => {
           <nav className="hidden flex-1 items-center justify-center lg:flex" aria-label="Primary">
             {NAV_ITEMS.map((item) => {
               const hasMenu = !!item.menu;
+              const itemIsActive = item.href === '/about-us'
+                ? router.pathname.startsWith('/about-us')
+                : isActive(item.href);
               return (
                 <div
                   key={item.name}
@@ -364,14 +386,14 @@ const Header = () => {
                       }
                       className={cn(
                         'group relative whitespace-nowrap px-3 py-2 text-base font-medium transition-colors',
-                        isActive(item.href) ? 'text-[var(--ds-color-leaf)]' : 'text-gray-800 hover:text-[var(--ds-color-leaf)]'
+                        itemIsActive ? 'text-[var(--ds-color-leaf)]' : 'text-gray-800 hover:text-[var(--ds-color-leaf)]'
                       )}
                     >
                       {item.name}
                       <span
                         className={cn(
                           'absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-[var(--ds-color-leaf)] transition-all duration-200',
-                          isActive(item.href) || activeMenu === item.menu ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                          itemIsActive || activeMenu === item.menu ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
                         )}
                       />
                     </Link>
@@ -481,6 +503,52 @@ const Header = () => {
       </div>
 
       {/* ===== Desktop mega-menu panels (SSR, always in DOM; toggled by visibility) ===== */}
+      {/* About Us */}
+      <div
+        className={cn(
+          'absolute inset-x-0 top-full hidden border-t border-gray-100 bg-white shadow-lg transition-all duration-200 lg:block',
+          activeMenu === 'about' ? 'visible opacity-100' : 'invisible opacity-0'
+        )}
+        aria-hidden={activeMenu !== 'about'}
+        aria-label="About Us menu"
+        onMouseEnter={() => openMenu('about')}
+        onMouseLeave={scheduleClose}
+      >
+        <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--ds-color-forest)]">About SAMAN POS India</p>
+              <p className="mt-1 text-sm text-gray-600">Company story, leadership and the people behind our projects.</p>
+            </div>
+            <Link
+              href="/about-us"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ds-color-leaf)] transition-colors hover:text-[var(--ds-color-forest)]"
+              onClick={() => setActiveMenu(null)}
+            >
+              Company overview
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-3 gap-4">
+            {ABOUT_MENU_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                prefetch={false}
+                className="group rounded-xl border border-gray-100 p-4 transition-colors hover:border-[var(--ds-color-leaf)]/30 hover:bg-[var(--ds-color-mist)]"
+                onClick={() => setActiveMenu(null)}
+              >
+                <span className="flex items-center justify-between gap-3 text-sm font-semibold text-gray-900 group-hover:text-[var(--ds-color-forest)]">
+                  {item.name}
+                  <ArrowRight className="h-4 w-4 flex-shrink-0 text-[var(--ds-color-leaf)] transition-transform group-hover:translate-x-0.5" />
+                </span>
+                <span className="mt-2 block text-sm leading-6 text-gray-600">{item.description}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Products */}
       <div
         className={cn(
@@ -652,16 +720,61 @@ const Header = () => {
                   ))}
                 </div>
               </div>
-              {NAV_ITEMS.filter((i) => !i.menu).map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="block rounded-md px-2 py-2.5 text-base font-medium text-gray-800 transition-colors hover:bg-[var(--ds-color-mist)] hover:text-[var(--ds-color-leaf)]"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                if (item.name === 'About Us') {
+                  return (
+                    <div key={item.name} className="border-b border-gray-100 pb-1">
+                      <div className="flex items-center">
+                        <Link
+                          href={item.href}
+                          className="flex-1 rounded-md px-2 py-2.5 text-base font-medium text-gray-800 transition-colors hover:bg-[var(--ds-color-mist)] hover:text-[var(--ds-color-leaf)]"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          About Us
+                        </Link>
+                        <button
+                          type="button"
+                          className="flex h-11 w-11 items-center justify-center rounded-md text-gray-600 hover:bg-[var(--ds-color-mist)]"
+                          aria-label={mobileAboutOpen ? 'Collapse About Us pages' : 'Expand About Us pages'}
+                          aria-expanded={mobileAboutOpen}
+                          aria-controls="mobile-about-links"
+                          onClick={() => setMobileAboutOpen((open) => !open)}
+                        >
+                          <ChevronDown className={cn('h-4 w-4 transition-transform', mobileAboutOpen && 'rotate-180')} />
+                        </button>
+                      </div>
+                      {mobileAboutOpen && (
+                        <div id="mobile-about-links" className="pb-2 pl-3">
+                          {ABOUT_MENU_LINKS.map((aboutLink) => (
+                            <Link
+                              key={aboutLink.href}
+                              href={aboutLink.href}
+                              prefetch={false}
+                              className="block rounded-md px-2 py-2 text-sm text-gray-600 hover:bg-[var(--ds-color-mist)] hover:text-[var(--ds-color-leaf)]"
+                              onClick={() => setIsMenuOpen(false)}
+                            >
+                              {aboutLink.name}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
+                if (item.menu) return null;
+
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    className="block rounded-md px-2 py-2.5 text-base font-medium text-gray-800 transition-colors hover:bg-[var(--ds-color-mist)] hover:text-[var(--ds-color-leaf)]"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                );
+              })}
 
               {/* Product groups (collapsible) */}
               <div className="border-t pt-3">
