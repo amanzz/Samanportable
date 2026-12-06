@@ -9,6 +9,8 @@ import { CheckCircle, Users, Award, Clock, Shield, Truck, ArrowRight, Compass, B
 import { pageSEO, siteConfig } from '@/config/seo';
 import { getAboutPageSchema } from '@/lib/schema';
 import CertificationsSection from '@/components/CertificationsSection';
+import { DirectorSummaryCard } from '@/components/about-us/PeopleCards';
+import { workforcePath } from '@/lib/directorBrandingData';
 
 interface AboutUsProps {
   companyStats: {
@@ -158,6 +160,35 @@ const AboutUs = ({ companyStats }: AboutUsProps) => {
             </div>
           </section>
 
+          {/* Director branding and people pages */}
+          <section id="leadership-spotlight" className="section-padding bg-background scroll-mt-20">
+            <div className="max-w-7xl mx-auto container-padding">
+              <div className="mb-10 text-center">
+                <p className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-primary">Leadership at SAMAN POS India</p>
+                <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">Meet Md Monazir Alam</h2>
+                <p className="mx-auto max-w-3xl text-lg text-muted-foreground">Md Monazir Alam is a Director of SAMAN POS India Pvt. Ltd. Explore his profile, meet the leadership and team, and learn about the contractor workforce supporting company projects.</p>
+              </div>
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+                <DirectorSummaryCard />
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+                  <Link href="/about-us/leadership" className="group flex h-full flex-col justify-center rounded-2xl border border-border bg-card p-6 shadow-card transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:p-8">
+                    <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary"><Users className="h-7 w-7" aria-hidden="true" /></div>
+                    <p className="text-sm font-semibold uppercase tracking-[0.1em] text-primary">Leadership and team</p>
+                    <h3 className="mt-2 text-2xl font-bold text-foreground">Meet the people at SAMAN</h3>
+                    <p className="mt-3 text-muted-foreground">View the directors, managers, account manager and procurement specialists across the listed branches.</p>
+                    <span className="mt-5 inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 group-hover:underline">View leadership and team <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></span>
+                  </Link>
+                  <Link href={workforcePath} className="group flex h-full flex-col justify-center rounded-2xl border border-border bg-card p-6 shadow-card transition-all hover:-translate-y-1 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:p-8">
+                    <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary"><Building2 className="h-7 w-7" aria-hidden="true" /></div>
+                    <p className="text-sm font-semibold uppercase tracking-[0.1em] text-primary">Contractor workforce</p>
+                    <h3 className="mt-2 text-2xl font-bold text-foreground">People, trades and team support</h3>
+                    <p className="mt-3 text-muted-foreground">Browse contractor trades, locations, stated crew capacities and accommodation support.</p>
+                    <span className="mt-5 inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 group-hover:underline">Explore contractor workforce <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" /></span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
           {/* Our Story */}
           <section className="section-padding bg-muted/30">
             <div className="max-w-7xl mx-auto container-padding">

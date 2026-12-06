@@ -208,6 +208,9 @@ const Footer = ({
                   About Us
                 </Link>
               </li>
+              <li><Link href="/about-us/leadership" className="text-zinc-300 hover:text-primary transition-colors duration-300 text-sm font-medium block py-0.5">Leadership &amp; Team</Link></li>
+              <li><Link href="/about-us/md-monazir-alam" className="text-zinc-300 hover:text-primary transition-colors duration-300 text-sm font-medium block py-0.5">Md Monazir Alam</Link></li>
+              <li><Link href="/about-us/workforce" className="text-zinc-300 hover:text-primary transition-colors duration-300 text-sm font-medium block py-0.5">Workforce &amp; Contractors</Link></li>
               <li>
                 <Link href="/product" className="text-zinc-300 hover:text-primary transition-colors duration-300 text-sm font-medium block py-0.5">
                   Products

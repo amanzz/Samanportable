@@ -87,6 +87,24 @@ export const pageSEO = {
     canonical: `${siteConfig.url}/about-us`,
     keywords: 'about Saman Portable, portable office company, container office manufacturer, prefab solutions provider, Bangalore',
   },
+  leadership: {
+    title: 'Leadership & Team | SAMAN POS India',
+    description: 'Meet First Director Md Monazir Alam, Second Director Gulnaz Shaikh, Business Development Consultant Md Manzar Alam and the SAMAN POS India team.',
+    canonical: `${siteConfig.url}/about-us/leadership`,
+    keywords: 'SAMAN POS India leadership, Md Monazir Alam, SAMAN POS India team, company directors, management team',
+  },
+  mdMonazirAlam: {
+    title: 'Md Monazir Alam | First Director, SAMAN POS India',
+    description: 'Meet Md Monazir Alam, First Director of SAMAN POS India Pvt. Ltd., and explore the company leadership and workforce.',
+    canonical: `${siteConfig.url}/about-us/md-monazir-alam`,
+    keywords: 'Md Monazir Alam, Director SAMAN POS India, SAMAN POS India Pvt Ltd director',
+  },
+  workforce: {
+    title: 'Workforce & Contractors | SAMAN POS India',
+    description: 'Meet SAMAN POS India’s listed company team and contractor partners, including trades, locations and stated crew capacities.',
+    canonical: `${siteConfig.url}/about-us/workforce`,
+    keywords: 'SAMAN POS India workforce, contractor partners, welding contractors, painting contractors, company team',
+  },
   contact: {
     title: 'Contact SAMAN Portable in Bangalore & Delhi NCR Today',
     description: 'Get in touch with SAMAN Portable for porta cabin rentals, container offices, and prefab structures. Call +91 88616 22859 for instant assistance today.',

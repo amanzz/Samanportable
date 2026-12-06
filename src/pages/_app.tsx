@@ -74,6 +74,9 @@ export default function App({ Component, pageProps }: AppProps) {
     // robots tags alongside it and the page would contradict itself.
     '/blog/search',
     '/about-us',
+    '/about-us/leadership',
+    '/about-us/md-monazir-alam',
+    '/about-us/workforce',
     '/contact',
     '/gallery',
     '/rental-services',
