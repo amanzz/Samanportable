@@ -12,6 +12,7 @@ import {
 } from '@/lib/directorBrandingData';
 import type { CompanyPerson } from '@/lib/directorBrandingData';
 import { directorBrandingConceptFilms } from '@/lib/directorBrandingConceptFilms';
+import { leadershipTeamFilm } from '@/lib/directorBrandingMedia';
 
 const origin = siteConfig.url;
 const websiteId = origin + '/#website';
@@ -58,10 +59,27 @@ function conceptVideoNode(
     description: film.description + ' AI-generated concept visualizations; not documentary footage.',
     thumbnailUrl: origin + film.poster,
     contentUrl: origin + film.videoSrc,
+    uploadDate: film.uploadDate,
     duration: 'PT1M30S',
     inLanguage: 'hi-IN',
     publisher: { '@id': organizationId },
     isPartOf: { '@id': pageUrl + '#webpage' },
+  };
+}
+
+function leadershipHierarchyVideoNode() {
+  return {
+    '@type': 'VideoObject',
+    '@id': leadershipUrl + '#video-leadership-hierarchy',
+    name: leadershipTeamFilm.title,
+    description: leadershipTeamFilm.description,
+    thumbnailUrl: origin + leadershipTeamFilm.poster,
+    contentUrl: origin + leadershipTeamFilm.videoSrc,
+    uploadDate: '2026-12-06',
+    duration: 'PT3M19S',
+    inLanguage: 'hi-IN',
+    publisher: { '@id': organizationId },
+    isPartOf: { '@id': leadershipUrl + '#webpage' },
   };
 }
 
@@ -72,8 +90,8 @@ function managementVideoNode() {
     name: 'Management System of SAMAN | Call 06200909435',
     description: 'A 41-second company management video from the SAMAN POS India Private Limited YouTube channel.',
     thumbnailUrl: 'https://i.ytimg.com/vi/aujxINBd-lg/hqdefault.jpg',
-    contentUrl: 'https://www.youtube.com/watch?v=aujxINBd-lg',
     embedUrl: 'https://www.youtube-nocookie.com/embed/aujxINBd-lg',
+    uploadDate: '2022-05-19T02:24:19-07:00',
     duration: 'PT41S',
     publisher: { '@id': organizationId },
     isPartOf: { '@id': leadershipUrl + '#webpage' },
@@ -109,6 +127,7 @@ export function getLeadershipPageSchema() {
         })),
       },
       ...people.map(companyPersonNode),
+      leadershipHierarchyVideoNode(),
       managementVideoNode(),
       breadcrumbNode(leadershipUrl, [
         { name: 'Home', path: '/' },
