@@ -66,7 +66,11 @@ const products = all.filter(pathname =>
   || pathname.startsWith('/product/')
   || productSupplement.has(pathname)
 );
-const projects = all.filter(pathname => pathname === '/gallery');
+const projects = all.filter(pathname =>
+  pathname === '/gallery'
+  || pathname === '/completed-projects'
+  || pathname.startsWith('/completed-projects/'),
+);
 const remaining = all.filter(pathname => !products.includes(pathname) && !projects.includes(pathname));
 const locationPattern = /(?:-in-|for-sale-in|delhi|bangalore|bengaluru|noida|gurgaon|ghaziabad|meerut|faridabad|hosur|mysore|tumkur|kolar|doddaballapur|nelamangala|devanahalli)/;
 const candidates = remaining.filter(pathname => locationPattern.test(pathname));
@@ -139,7 +143,7 @@ const unfilteredSegments = { products, locations, projects, editorial };
 // /product/container-houses/flat-pack-container-homes, published in this commit and
 // added to sitemapCanonicalPaths.json in the same commit (Ruling 6). Both this guard
 // and the total below move with it - see the PC-07 / PR #132 incident note below.
-const expectedSegments = { products: 101, locations: 196, projects: 1, editorial: 65 };
+const expectedSegments = { products: 101, locations: 196, projects: 12, editorial: 65 };
 
 const redirectEntries = await nextConfig.redirects();
 const redirectMatchers = redirectEntries
@@ -215,8 +219,8 @@ for (const [name, expected] of Object.entries(expectedSegments)) {
 // 361 = 360 plus /product/portable-office/portable-mobile-laboratory (PO-05).
 // 362 = 361 plus /product/portable-office/portable-conference-cabin (PO-08).
 // 363 = 362 plus /product/container-houses/flat-pack-container-homes (CH-FPK-06).
-if (all.length !== 363) {
-  throw new Error(`Page sitemap total changed from 363 to ${all.length}`);
+if (all.length !== 374) {
+  throw new Error(`Page sitemap total changed from 374 to ${all.length}`);
 }
 
 const pageMap = new Map();
