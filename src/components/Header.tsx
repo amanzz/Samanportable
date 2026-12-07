@@ -74,6 +74,7 @@ const NAV_ITEMS = [
   { name: 'Home', href: '/' },
   { name: 'About Us', href: '/about-us', menu: 'about' as const },
   { name: 'Products', href: '/product', menu: 'products' as const },
+  { name: 'Projects', href: '/completed-projects', menu: 'projects' as const },
   { name: 'Rental Services', href: '/rental-services', menu: 'rental' as const },
   { name: 'Gallery', href: '/gallery' },
   { name: 'Blog', href: '/blog' },
@@ -96,6 +97,11 @@ const ABOUT_MENU_LINKS = [
     href: '/about-us/workforce',
     description: 'Explore the trades and contractor teams supporting projects.',
   },
+];
+
+const PROJECTS_MENU_LINKS = [
+  { name: 'Completed Projects', href: '/completed-projects' },
+  { name: 'Ongoing Projects', href: '/ongoing-projects' },
 ];
 
 // Products mega-menu — 4 grouped columns (draft §2.3). All hrefs are /product/* hubs,
@@ -171,11 +177,12 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [showEnquiry, setShowEnquiry] = useState(false);
-  const [activeMenu, setActiveMenu] = useState<'about' | 'products' | 'rental' | null>(null);
+  const [activeMenu, setActiveMenu] = useState<'about' | 'products' | 'projects' | 'rental' | null>(null);
   const [gstOpen, setGstOpen] = useState(false);
   const [condensed, setCondensed] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<string | null>('Cabins & Offices');
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
+  const [mobileProjectsOpen, setMobileProjectsOpen] = useState(false);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const paidLabourColonyDialogOpened = useRef(false);
 
@@ -236,7 +243,7 @@ const Header = () => {
     return () => router.events.off('routeChangeStart', close);
   }, [router.events]);
 
-  const openMenu = useCallback((menu: 'about' | 'products' | 'rental') => {
+  const openMenu = useCallback((menu: 'about' | 'products' | 'projects' | 'rental') => {
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
     hoverTimer.current = setTimeout(() => setActiveMenu(menu), 120);
   }, []);
@@ -361,6 +368,8 @@ const Header = () => {
               const hasMenu = !!item.menu;
               const itemIsActive = item.href === '/about-us'
                 ? router.pathname.startsWith('/about-us')
+                : item.name === 'Projects'
+                  ? router.pathname.startsWith('/completed-projects') || router.pathname === '/ongoing-projects'
                 : isActive(item.href);
               return (
                 <div
@@ -543,6 +552,36 @@ const Header = () => {
                   <ArrowRight className="h-4 w-4 flex-shrink-0 text-[var(--ds-color-leaf)] transition-transform group-hover:translate-x-0.5" />
                 </span>
                 <span className="mt-2 block text-sm leading-6 text-gray-600">{item.description}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Products */}
+      <div
+        className={cn(
+          'absolute inset-x-0 top-full hidden border-t border-gray-100 bg-white shadow-lg transition-all duration-200 lg:block',
+          activeMenu === 'projects' ? 'visible opacity-100' : 'invisible opacity-0'
+        )}
+        aria-hidden={activeMenu !== 'projects'}
+        aria-label="Projects menu"
+        onMouseEnter={() => openMenu('projects')}
+        onMouseLeave={scheduleClose}
+      >
+        <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
+          <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[var(--ds-color-forest)]">Projects</p>
+          <div className="grid grid-cols-2 gap-4">
+            {PROJECTS_MENU_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                prefetch={false}
+                className="group flex items-center justify-between rounded-xl border border-gray-100 p-4 text-sm font-semibold text-gray-900 transition-colors hover:border-[var(--ds-color-leaf)]/30 hover:bg-[var(--ds-color-mist)] hover:text-[var(--ds-color-forest)]"
+                onClick={() => setActiveMenu(null)}
+              >
+                {item.name}
+                <ArrowRight className="h-4 w-4 flex-shrink-0 text-[var(--ds-color-leaf)] transition-transform group-hover:translate-x-0.5" />
               </Link>
             ))}
           </div>
@@ -754,6 +793,47 @@ const Header = () => {
                               onClick={() => setIsMenuOpen(false)}
                             >
                               {aboutLink.name}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
+                if (item.name === 'Projects') {
+                  return (
+                    <div key={item.name} className="border-b border-gray-100 pb-1">
+                      <div className="flex items-center">
+                        <Link
+                          href={item.href}
+                          className="flex-1 rounded-md px-2 py-2.5 text-base font-medium text-gray-800 transition-colors hover:bg-[var(--ds-color-mist)] hover:text-[var(--ds-color-leaf)]"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          Projects
+                        </Link>
+                        <button
+                          type="button"
+                          className="flex h-11 w-11 items-center justify-center rounded-md text-gray-600 hover:bg-[var(--ds-color-mist)]"
+                          aria-label={mobileProjectsOpen ? 'Collapse project pages' : 'Expand project pages'}
+                          aria-expanded={mobileProjectsOpen}
+                          aria-controls="mobile-project-links"
+                          onClick={() => setMobileProjectsOpen((open) => !open)}
+                        >
+                          <ChevronDown className={cn('h-4 w-4 transition-transform', mobileProjectsOpen && 'rotate-180')} />
+                        </button>
+                      </div>
+                      {mobileProjectsOpen && (
+                        <div id="mobile-project-links" className="pb-2 pl-3">
+                          {PROJECTS_MENU_LINKS.map((projectLink) => (
+                            <Link
+                              key={projectLink.href}
+                              href={projectLink.href}
+                              prefetch={false}
+                              className="block rounded-md px-2 py-2 text-sm text-gray-600 hover:bg-[var(--ds-color-mist)] hover:text-[var(--ds-color-leaf)]"
+                              onClick={() => setIsMenuOpen(false)}
+                            >
+                              {projectLink.name}
                             </Link>
                           ))}
                         </div>

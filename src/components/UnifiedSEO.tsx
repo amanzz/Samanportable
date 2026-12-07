@@ -19,6 +19,9 @@ interface UnifiedSEOProps {
   fallbackDescription?: string;
   fallbackCanonical?: string;
   fallbackOgImage?: string;
+  fallbackOgImageWidth?: number;
+  fallbackOgImageHeight?: number;
+  fallbackOgImageType?: string;
   fallbackOgTitle?: string;
   fallbackOgDescription?: string;
   fallbackTwitterDescription?: string;
@@ -44,6 +47,9 @@ export const UnifiedSEO: React.FC<UnifiedSEOProps> = ({
   fallbackDescription,
   fallbackCanonical,
   fallbackOgImage = 'https://www.samanportable.com/hero-image/saman-portable-office-cabin-bangalore.webp',
+  fallbackOgImageWidth = 800,
+  fallbackOgImageHeight = 600,
+  fallbackOgImageType = 'image/webp',
   fallbackOgTitle,
   fallbackOgDescription,
   fallbackTwitterDescription,
@@ -120,9 +126,9 @@ export const UnifiedSEO: React.FC<UnifiedSEOProps> = ({
       <meta property="og:type" content="website" />
       <meta property="og:url" content={ogUrl} />
       <meta property="og:image" content={ogImage} />
-      <meta property="og:image:width" content="800" />
-      <meta property="og:image:height" content="600" />
-      <meta property="og:image:type" content="image/webp" />
+      <meta property="og:image:width" content={String(fallbackOgImageWidth)} />
+      <meta property="og:image:height" content={String(fallbackOgImageHeight)} />
+      <meta property="og:image:type" content={fallbackOgImageType} />
       <meta property="og:site_name" content="SAMAN POS India Private Limited" />
       <meta property="og:locale" content={ogLocale} />
       
